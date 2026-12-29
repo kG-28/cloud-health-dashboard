@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Cloud health and estimated cost monitoring demo using synthetic data.">
+  <title>CloudScope | Cloud health & cost demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="logo" aria-hidden="true">C<span>↗</span></span><div><strong>CloudScope</strong><small>Infrastructure observability · portfolio demo</small></div></div>
+  <span class="demo-tag"><span aria-hidden="true">●</span> Synthetic data</span>
+</header>
+<main>
+  <section class="intro"><div><p class="eyebrow">OPERATIONS / OVERVIEW</p><h1>Cloud health & cost</h1><p>Spot resource pressure, track estimated monthly spend, and triage alerts across regions.</p></div>
+  <div class="stamp"><strong>27 Dec 2026</strong><small>Fixed demo snapshot · 30-day estimate</small></div></section>
+  <section class="controls" aria-label="Dashboard filters">
+    <label>Region<select id="region"><option value="all">All regions</option><option value="ap-south-1">Mumbai · ap-south-1</option><option value="eu-west-1">Ireland · eu-west-1</option><option value="us-east-1">Virginia · us-east-1</option></select></label>
+    <label class="search">Search resources<input type="search" id="query" placeholder="e.g. API"></label>
+    <label class="toggle"><input type="checkbox" id="alerts-only"> Needs attention only</label>
+    <button id="reset" type="button">Reset filters</button>
+  </section>
+  <section class="metrics" aria-label="Resource metrics" aria-live="polite">
+    <article class="metric"><span>MONITORED RESOURCES</span><strong id="total">0</strong><p>In current view</p></article>
+    <article class="metric"><span>HEALTHY RESOURCES</span><strong id="healthy">0</strong><p id="health-note">—</p></article>
+    <article class="metric"><span>PROJECTED MONTHLY COST</span><strong id="cost">—</strong><p>Daily modeled cost × 30</p></article>
+    <article class="metric"><span>OPEN ALERTS</span><strong id="alert-count">0</strong><p id="alert-note">—</p></article>
+  </section>
+  <section class="panels">
+    <article class="panel"><div class="panel-head"><div><p class="eyebrow">FINOPS</p><h2>Projected cost by region</h2></div><span class="subtle">USD/month</span></div>
+      <div id="cost-bars" class="cost-bars" aria-label="Projected cost and budget by region"></div>
+      <div class="legend"><span><i></i> Estimate</span><span><i class="budget"></i> Budget marker</span></div>
+    </article>
+    <article class="panel"><div class="panel-head"><div><p class="eyebrow">OBSERVABILITY</p><h2>Attention queue</h2></div><span class="subtle">Severity sorted</span></div><ol id="queue" class="queue"></ol></article>
+  </section>
+  <section class="panel table-panel"><div class="panel-head"><div><p class="eyebrow">RESOURCE INVENTORY</p><h2>Services & instances</h2></div><span id="result-count" class="subtle" role="status"></span></div>
+  <div class="overflow"><table><caption class="sr-only">Latest synthetic resource utilization and estimated cost</caption>
+    <thead><tr><th scope="col">Resource</th><th scope="col">Region</th><th scope="col">CPU</th><th scope="col">Memory</th><th scope="col">Availability</th><th scope="col">Est. cost/mo</th><th scope="col">Status</th></tr></thead>
+    <tbody id="resources"></tbody></table></div></section>
+  <footer><p>AI-assisted original portfolio demo. No AWS credentials, live billing, or production telemetry. Cost and alerts are illustrations only.</p><p>Thresholds: CPU or memory ≥ 85% critical; ≥ 70% warning. Availability &lt; 99% critical; &lt; 99.9% warning.</p></footer>
+</main>
+</body>
+</html>
